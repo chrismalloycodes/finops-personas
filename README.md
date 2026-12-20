@@ -19,6 +19,6 @@ The executives setting the strategy and big-picture goals. They’re looking for
   
 ### ​Finance: 
 The budget owners tracking the numbers. They focus on forecasting, variance, and turning unpredictable, variable cloud bills into something they can actually plan around.
-  
-​### Procurement: 
+
+### Procurement: 
 The dealmakers handling cloud vendors, contracts, and commitment discounts (like Reserved Instances or Savings Plans). They partner with everyone else to get the best rates and keep compliance tight.
