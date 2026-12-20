@@ -22,3 +22,23 @@ The budget owners tracking the numbers. They focus on forecasting, variance, and
 
 ### Procurement: 
 The dealmakers handling cloud vendors, contracts, and commitment discounts (like Reserved Instances or Savings Plans). They partner with everyone else to get the best rates and keep compliance tight.
+
+## Allied Personas
+Allied Personas aren't in the daily FinOps trenches the way Core Personas are, but they're still critical when their disciplines cross paths with cloud spend. They plug into FinOps through the Intersecting Disciplines capability—bringing governance, compliance, and operational guardrails to the table.
+Here's who's in the lineup:
+
+### ITAM (IT Asset Management): 
+Teams up with FinOps, Finance, and Procurement to keep asset inventories clean, audit contract compliance, and track licenses—covering asset discovery, cost optimization, and reporting.
+
+### ITFM (IT Financial Management): 
+When it runs separately from Finance, it partners with FinOps to categorize, forecast, and report IT spend so tech costs map cleanly to business value and continuous process improvements.
+
+### Sustainability: 
+Helps tie cloud usage to environmental accountability, pushing waste reduction, green policy compliance, and efficiency analysis.
+
+### ITSM / ITIL (IT Service Management): 
+Balances reliability, SLAs, and change management against cost priorities across service design, operations, and monitoring.
+
+### Security: 
+Aligns operational and security usage data to optimize security spend, tighten IAM and policy compliance, and investigate anomalies without losing governance.
+
