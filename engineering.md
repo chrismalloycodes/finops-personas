@@ -24,3 +24,5 @@ A platform team running a high-throughput telemetry pipeline notices compute bil
 * **Systems Engineers & SysAdmins:** Reclaim orphaned EBS volumes and tighten idle dev environment TTLs after hours.
 
 Result (hypothetical): Cost per deployed service drops 22%, p99 ingestion latency stays flat during traffic spikes, and showback dashboards give product leads clear unit economics before the next launch.
+
+Implementation draft: [Engineering Case Study: Right-Sizing Event Ingestion Without Dropping Peaks](engineering/case-study.md)

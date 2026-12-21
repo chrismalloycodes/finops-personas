@@ -1,0 +1,18 @@
+services:
+  ingestion:
+    build: .
+    ports:
+      - "8080:8080"
+  load-generator:
+    image: python:3.12-slim
+    depends_on:
+      - ingestion
+    command:
+      - python
+      - /scripts/load-generator.py
+      - --url
+      - http://ingestion:8080
+      - --duration
+      - "45"
+    volumes:
+      - ./scripts/load-generator.py:/scripts/load-generator.py:ro

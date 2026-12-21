@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: event-ingestion
+  labels:
+    finops.service: event-ingestion
+    finops.environment: production
+    finops.owner: telemetry-platform
+    finops.customer_tier: enterprise
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: event-ingestion
+  template:
+    metadata:
+      labels:
+        app: event-ingestion
+        finops.service: event-ingestion
+        finops.environment: production
+        finops.owner: telemetry-platform
+        finops.customer_tier: enterprise
+    spec:
+      containers:
+        - name: ingestion
+          image: finops-event-ingestion:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "64Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: event-ingestion
+spec:
+  selector:
+    app: event-ingestion
+  ports:
+    - port: 80
+      targetPort: 8080
