@@ -1,0 +1,26 @@
+[
+  {
+    "id": "vol-dev-017",
+    "type": "volume",
+    "stateful": false,
+    "owner": "data-platform",
+    "expires_at": "2026-01-01T00:00:00Z",
+    "cost_index": 4
+  },
+  {
+    "id": "env-feature-042",
+    "type": "environment",
+    "stateful": false,
+    "owner": "developer-experience",
+    "expires_at": "2026-02-01T00:00:00Z",
+    "cost_index": 7
+  },
+  {
+    "id": "vol-production-001",
+    "type": "volume",
+    "stateful": true,
+    "owner": "telemetry-platform",
+    "expires_at": "2026-01-01T00:00:00Z",
+    "cost_index": 12
+  }
+]

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event Ingestion FinOps Demo</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+    body { margin: 0; background: #0b1020; color: #edf2ff; }
+    main { max-width: 1100px; margin: 0 auto; padding: 32px 20px; }
+    h1 { margin-bottom: 6px; }
+    .subtitle { color: #9da9c9; margin-top: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 24px 0; }
+    .card { background: #151d35; border: 1px solid #283453; border-radius: 12px; padding: 16px; }
+    .card label { display: block; color: #9da9c9; font-size: 13px; }
+    .card strong { display: block; margin-top: 8px; font-size: 28px; }
+    .good { color: #63d8a6; } .warn { color: #ffd166; } .bad { color: #ff7b7b; }
+    button { border: 0; border-radius: 8px; background: #5d7cff; color: white; padding: 10px 14px; font-weight: 700; cursor: pointer; }
+    button.secondary { background: #293452; }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; }
+    pre { background: #090d18; border-radius: 10px; padding: 16px; overflow: auto; min-height: 150px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Event Ingestion FinOps Demo</h1>
+  <p class="subtitle">Right-size capacity while preserving the p99 latency guardrail.</p>
+  <div class="controls">
+    <button id="small">Send 250 events</button>
+    <button id="peak">Send 5,000 events</button>
+    <button id="refresh" class="secondary">Refresh</button>
+  </div>
+  <section class="grid">
+    <article class="card"><label>Queue depth</label><strong id="queue">-</strong></article>
+    <article class="card"><label>Ingestion replicas</label><strong id="replicas">-</strong></article>
+    <article class="card"><label>p99 latency</label><strong id="latency">-</strong></article>
+    <article class="card"><label>Cost index</label><strong id="cost">-</strong></article>
+    <article class="card"><label>Attributed cost</label><strong id="attribution">-</strong></article>
+    <article class="card"><label>Orphaned storage</label><strong id="orphan">-</strong></article>
+  </section>
+  <pre id="raw">{}</pre>
+</main>
+<script>
+async function send(count) {
+  await fetch("/api/events", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({count})
+  });
+  refresh();
+}
+async function refresh() {
+  const data = await fetch("/api/metrics").then(r => r.json());
+  document.querySelector("#queue").textContent = data.queue_depth.toLocaleString();
+  document.querySelector("#replicas").textContent = data.replicas;
+  document.querySelector("#latency").textContent = `${data.p99_latency_ms} ms`;
+  document.querySelector("#latency").className = data.p99_latency_ms <= data.latency_target_ms ? "good" : "bad";
+  document.querySelector("#cost").textContent = data.cost_index;
+  document.querySelector("#cost").className = data.cost_index <= data.cost_target_index ? "good" : "warn";
+  document.querySelector("#attribution").textContent = `${data.attributed_cost_pct}%`;
+  document.querySelector("#orphan").textContent = `${data.orphaned_storage_pct}%`;
+  document.querySelector("#raw").textContent = JSON.stringify(data, null, 2);
+}
+document.querySelector("#small").onclick = () => send(250);
+document.querySelector("#peak").onclick = () => send(5000);
+document.querySelector("#refresh").onclick = refresh;
+setInterval(refresh, 1000);
+refresh();
+</script>
+</body>
+</html>
